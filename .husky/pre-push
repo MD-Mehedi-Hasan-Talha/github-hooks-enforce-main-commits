@@ -1,5 +1,3 @@
-# create pre-push
-cat > .husky/pre-push <<'SH'
 #!/usr/bin/env sh
 # Block direct pushes to protected branches
 PROTECTED_BRANCHES="main master"
@@ -27,4 +25,3 @@ do
 done
 
 exit 0
-SH
