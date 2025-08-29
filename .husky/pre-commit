@@ -1,5 +1,3 @@
-# create pre-commit
-cat > .husky/pre-commit <<'SH'
 #!/usr/bin/env sh
 # Block direct commits to protected branches
 PROTECTED_BRANCHES="main master"
@@ -25,4 +23,3 @@ if is_protected "$branch"; then
 fi
 
 exit 0
-SH
