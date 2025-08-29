@@ -1,6 +1,6 @@
 #!/usr/bin/env sh
 # Block direct pushes to protected branches
-PROTECTED_BRANCHES="main master"
+PROTECTED_BRANCHES="main develop"
 
 is_protected() {
   for b in $PROTECTED_BRANCHES; do
