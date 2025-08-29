@@ -1,0 +1,28 @@
+# create pre-commit
+cat > .husky/pre-commit <<'SH'
+#!/usr/bin/env sh
+# Block direct commits to protected branches
+PROTECTED_BRANCHES="main master"
+
+is_protected() {
+  for b in $PROTECTED_BRANCHES; do
+    [ "$1" = "$b" ] && return 0
+  done
+  return 1
+}
+
+branch="$(git symbolic-ref --quiet --short HEAD 2>/dev/null || echo "")"
+
+# detached HEAD or unknown -> allow
+if [ -z "$branch" ]; then
+  exit 0
+fi
+
+if is_protected "$branch"; then
+  echo "❌ Commit blocked: direct commits to '$branch' are not allowed."
+  echo "👉 Create a feature branch (git checkout -b feature/...) and open a PR."
+  exit 1
+fi
+
+exit 0
+SH
